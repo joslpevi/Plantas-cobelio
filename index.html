@@ -90,9 +90,9 @@ p{margin:0}svg{display:block}[hidden]{display:none!important}
 .sw button[aria-pressed=true]{color:var(--ink)}
 .sw .pin::before{inset:12px -13px}
 .par{padding-top:40px}
-.par h2{font-size:34px;line-height:1.05}
-.par h2+p{margin-top:8px;color:var(--ink2);max-width:52ch}
-.tt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin-top:10px}
+.par .ico svg{width:92px;height:92px;margin-left:-9px}
+.par h2+p{margin-top:6px;color:var(--ink2);max-width:52ch}
+.tt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin-top:2px}
 .tt a{display:flex;align-items:center;min-height:60px;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.28;hyphens:manual}
 .tt a{justify-content:space-between;gap:10px}
 .tt a::before{inset:3px -11px!important}
@@ -115,14 +115,14 @@ p{margin:0}svg{display:block}[hidden]{display:none!important}
 <main id="ficha" hidden></main>
 
 <footer class="w"><div class="nota" id="nota">
-  <p>Google Imágenes da más cantidad, pero mezcla imágenes hechas con IA y fotos mal etiquetadas. Si un detalle no te cuadra, míralo en las fotos de campo, al final de cada ficha.</p>
+  <p>Google Imágenes da más cantidad, pero mezcla imágenes hechas con IA y fotos mal etiquetadas. Si un detalle no te cuadra, míralo en iNaturalist, al final de cada ficha.</p>
   <p>Para estudiar la planta sirve cualquier foto. Si vas a seguir de cerca una en concreto en una obra que se vende, parte de una con licencia libre y mira qué pide su autor.</p>
   <p id="version"></p>
 </div></footer>
 
 <script>
 /* Cambiar en cada actualización: es lo que avisa a la app de que hay algo nuevo */
-const VERSION='25 de diciembre de 2026 a las 21:32';
+const VERSION='25 de diciembre de 2026 a las 22:28';
 /* ===== DATOS =====
    Para añadir una planta: copia un bloque y cambia los textos.
    id · n nombre · s nombre científico · g base de búsqueda en Google · w base en Wikimedia
@@ -147,7 +147,7 @@ const GRUPOS = [
   p:['Planta entera|whole plant garden|plant','Roseta joven|young plant rosette seedling|seedling','Raíz|plant taproot|root'],
   v:['Flor blanca|la de huerta de Aragón, estrella blanca|white borage flower Borago officinalis alba','Hoja variegada|hojas salpicadas de blanco|variegated borage leaves','Borraja rastrera|más pequeña, flor azul claro|Borago pygmaea flower']},
  {id:'kanzan',n:'Kanzan',s:"Prunus serrulata 'Kanzan'",g:'Kanzan cherry blossom Prunus serrulata',w:'Prunus serrulata Kanzan',i:125742,k:43,c:'#F3B8CB',o:1,
-  inota:'Aquí se ve la especie entera (Prunus serrulata), no solo el cultivar Kanzan.',
+  inota:'Sale toda la especie, no solo el Kanzan.',
   fij:'Flores dobles en ramilletes que cuelgan de rabillos largos. Las hojas nuevas brotan a la vez, de color bronce.',
   f:['Flor abierta|double flower close up|flower','Capullo|buds pink|buds','Ramillete colgando|cluster hanging pedicels|flowers','Pétalos en el suelo|petals carpet ground|petals'],
   h:['Rama en flor|branch|branch','Hoja nueva color bronce|bronze young leaves|leaves','Hojas en otoño|autumn leaves|autumn','Corteza con anillos|cherry bark lenticels|bark'],
@@ -433,6 +433,20 @@ function lista(){
   $('grupos').innerHTML=h+(q?`<div class="nada"><h2>${hay?'¿Buscabas otra?':'Aún no está en el catálogo'}</h2><p>Puedes ver fotos de «${esc(t)}» por partes, igual que en las demás.</p><button class="b pin fija" id="abrir">Ver sus partes</button></div>`:'');
 }
 
+/* ===== ICONOS DE SECCIÓN ===== línea fina sobre una aguada del color de la planta */
+const giro=(n,d,x=32,y=32,g=0)=>rep(n,i=>`<path d="${d}" transform="rotate(${n1(g+i*360/n)} ${x} ${y})"/>`);
+const hoja=(x,y,a,e=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${e})"><path d="M0 0C3-6 11-8 18-2C12 4 5 5 0 0ZM0 0C5-1 9-2 13-2"/></g>`;
+const ICO={
+ flor:giro(5,'M32 27C24 22 23 9 32 6C41 9 40 22 32 27Z')+giro(5,'M32 21.500V13.500')+'<circle cx="32" cy="32" r="4.6"/><circle cx="32" cy="32" r="1.2"/>',
+ rama:'<path d="M15 58C22 44 32 26 47 7"/>'+hoja(20,49,8)+hoja(27.5,36.5,2,1.05)+hoja(36,23.5,-6,.95)+hoja(23.5,43,-128,1.05)+hoja(31.5,30,-134)+hoja(39.5,18,-140,.85),
+ fruto:'<path d="M29 18C18 12 7 20 8 34C9 48 19 58 29 54C39 58 49 48 50 34C51 20 40 12 29 18Z"/><path d="M29 18C28 12 30 7 34 5"/><path d="M29 24C21 20 14 25 15 35C16 44 22 50 29 47C36 50 42 44 43 35C44 25 37 20 29 24Z" stroke-opacity=".5"/><path d="M27 31C22 32 21 38 24 42C28 40 29 35 27 31ZM31 31C36 32 37 38 34 42C30 40 29 35 31 31Z"/><path d="M57 47C52 50 52 56 56 59C61 56 61 51 57 47Z"/>',
+ planta:'<path d="M32 38V13"/>'+hoja(32,31,-28,1.05)+hoja(32,32,-152,1.05)+hoja(32,21,-38,.85)+hoja(32,22,-142,.85)+'<path d="M32 14C28 11 28 6 32 3C36 6 36 11 32 14Z"/><path d="M8 38H23M41 38H56" stroke-dasharray="5 3.5"/><path d="M32 38C31 45 33 52 31 61M32 42C26 45 22 48 19 55M32 42C38 45 42 48 45 55M31.8 49C29 52 27 54 26 59M32.2 48C35 51 37 54 38 59"/>',
+ varias:'<path d="M12 58C12 48 13 42 13 33M32 60V26M52 58C52 49 51 43 51 34"/><path d="M6 20C5 28 8 33 13 33C18 33 21 28 20 20L16.5 24L13 17L9.500 24Z"/>'+giro(6,'M32 13.500C28.500 11 28.500 5 32 3C35.500 5 35.500 11 32 13.500Z',32,16.5)+'<circle cx="32" cy="16.500" r="3"/><circle cx="51" cy="26" r="8"/><path d="M51 26C49 23 54 21 55.500 25C57 30 49 32 46.500 28C44.500 23 48 19.500 51.500 20"/>'+hoja(12.4,48,-30,.6)+hoja(32,50,-25,.6),
+ campo:'<path d="M9 19H19L23 12.500H41L45 19H55C57.500 19 59 20.500 59 23V49C59 51.500 57.500 53 55 53H9C6.500 53 5 51.500 5 49V23C5 20.500 6.500 19 9 19Z"/><circle cx="32" cy="35.500" r="13.500"/>'+giro(5,'M32 33C28.800 31 28.800 26.500 32 25C35.200 26.500 35.200 31 32 33Z',32,35.5)+'<circle cx="32" cy="35.500" r="1.800"/><path d="M50.500 25.500H53"/>'
+};
+const icono=(k,t,n)=>{const c=[[30,36],[36,30],[34,37],[29,31],[33,30],[37,36]][n];
+ return `<h2 class="ico" aria-label="${t}"><svg viewBox="-6 -6 76 76" aria-hidden="true"><g fill="var(--c)"><path fill-opacity=".62" transform="translate(${c[0]} ${c[1]}) rotate(${n*53})" d="M-27-8C-24-25-8-30 6-27C22-25 31-12 28 3C26 19 14 28-2 27C-18 27-31 12-27-8Z"/><circle cx="${n%2?66:-2}" cy="${n%3?60:6}" r="2" fill-opacity=".8"/></g><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</g></svg></h2>`};
+
 /* ===== FICHA ===== */
 const rapida=t=>({id:'otra',n:t,s:'Fuera de catálogo',g:t,w:t,c:'#D5DCC0',v:[],
   fij:'Si conoces el nombre científico, búscala por él: las fotos saldrán mucho más precisas.',
@@ -442,16 +456,16 @@ const rapida=t=>({id:'otra',n:t,s:'Fuera de catálogo',g:t,w:t,c:'#D5DCC0',v:[],
   p:['Planta entera|planta entera|plant','Raíz|raíz raíces|roots']});
 const enlace=(p,t)=>{const [n,g,w]=t.split('|');return `<a class="pin" target="_blank" rel="noopener" href="${esc(fuente==='g'?goo(p.g+' '+g):com(/^[A-Z]/.test(w)?w:p.w+' '+w))}">${esc(n)}</a>`};
 function ficha(p){
-  const G=[['Flor',p.f],['Hojas y ramas',p.h],['Fruto y semilla',p.u],['Planta entera y raíz',[...p.p,'Lámina botánica antigua|botanical illustration vintage plate|illustration']]];
+  const G=[['Flor',p.f,'flor'],['Hojas y ramas',p.h,'rama'],['Fruto y semilla',p.u,'fruto'],['Planta entera y raíz',[...p.p,'Lámina botánica antigua|botanical illustration vintage plate|illustration'],'planta']];
   const campo=p.i?[['Todas'],['Flores',12,13],['Capullos',12,15],['Frutos y semillas',12,14],['Hojas',36,38],['Brotes',36,37],...(p.o?[['Hojas de otoño',36,39],['Sin hojas',36,40]]:[])]:[];
   const k=TODAS.indexOf(p),sig=TODAS[(k+1)%TODAS.length];
   $('ficha').style.setProperty('--c',p.c);
   $('ficha').innerHTML=`<div class="cab"><a class="volver" href="#catalogo"><svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7H1M7 1L1 7l6 6"/></svg>Plantas</a><div class="dib">${dibujo(p,k+1,2)}</div>
    <div class="w"><h1>${esc(p.n)}</h1><p class="sci">${esc(p.s)}</p><p class="fij">${p.fij}</p>${p.av?`<p class="aviso">${p.av}</p>`:''}</div></div>
    <div class="barra"><div class="w sw" role="group" aria-label="De dónde salen las fotos"><button class="pin" data-f="g" aria-pressed="${fuente==='g'}">Google Imágenes</button><button class="pin" data-f="w" aria-pressed="${fuente==='w'}">Fotos libres</button></div></div>
-   <div class="w">${G.map(([t,a])=>`<section class="par"><h2>${t}</h2><div class="tt">${a.map(x=>enlace(p,x)).join('')}</div></section>`).join('')}
-   ${p.v.length?`<section class="par"><h2>Variedades</h2><div class="vv">${p.v.map(x=>{const [n,d,q]=x.split('|');return `<a class="pin" target="_blank" rel="noopener" href="${esc((fuente==='g'?goo:com)(q))}"><span><b>${n}</b><small>${d[0].toUpperCase()+d.slice(1)}</small></span></a>`}).join('')}</div></section>`:''}
-   ${p.i?`<section class="par"><h2>Fotos de campo</h2><p>Plantas reales, fotografiadas por aficionados y botánicos en iNaturalist. Más de ${p.k}.000 observaciones. ${p.inota||''}</p><div class="tt">${campo.map(([t,a,b])=>`<a class="pin" target="_blank" rel="noopener" href="${esc(nat(p.i,a,b))}">${t}</a>`).join('')}</div></section>`:''}</div>
+   <div class="w">${G.map(([t,a,k],n)=>`<section class="par">${icono(k,t,n)}<div class="tt">${a.map(x=>enlace(p,x)).join('')}</div></section>`).join('')}
+   ${p.v.length?`<section class="par">${icono('varias','Variedades',4)}<div class="vv">${p.v.map(x=>{const [n,d,q]=x.split('|');return `<a class="pin" target="_blank" rel="noopener" href="${esc((fuente==='g'?goo:com)(q))}"><span><b>${n}</b><small>${d[0].toUpperCase()+d.slice(1)}</small></span></a>`}).join('')}</div></section>`:''}
+   ${p.i?`<section class="par">${icono('campo','Fotos de campo',5)}<p>Plantas reales, en iNaturalist. ${p.inota||''}</p><div class="tt">${campo.map(([t,a,b])=>`<a class="pin" target="_blank" rel="noopener" href="${esc(nat(p.i,a,b))}">${t}</a>`).join('')}</div></section>`:''}</div>
    ${k>=0?`<a class="sig" href="#${sig.id}"><span>Siguiente<b>${sig.n}</b></span>${dibujo(sig,(k+1)%TODAS.length+1)}</a>`:''}`;
 }
 let pos=0,abierta=null;
