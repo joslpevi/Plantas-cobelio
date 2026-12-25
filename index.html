@@ -102,9 +102,12 @@ section.g>p{margin:4px 0 0;color:var(--ink2);max-width:62ch}
 <footer class="w"><div class="nota" id="nota">
   <p>Google Imágenes da más cantidad, pero mezcla imágenes hechas con IA y fotos mal etiquetadas. Si un detalle no te cuadra, míralo en las fotos de campo de iNaturalist, que está al final de cada ficha.</p>
   <p>Para estudiar la planta sirve cualquier foto. Si vas a seguir de cerca una foto concreta en una obra que se vende, parte de una con licencia libre (botón Libres) y mira qué pide su autor.</p>
+  <p id="version"></p>
 </div></footer>
 
 <script>
+/* Cambiar en cada actualización: es lo que avisa a la app de que hay algo nuevo */
+const VERSION='25 de diciembre de 2026 a las 21:30';
 /* ===== DATOS =====
    Para añadir una planta: copia un bloque y cambia los textos.
    id · n nombre · s nombre científico · g base de búsqueda en Google · w base en Wikimedia
@@ -444,6 +447,22 @@ $('grupos').addEventListener('click',e=>{if(e.target.id==='abrir'){libre=rapida(
 $('ficha').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fuente=b.dataset.f;try{localStorage.setItem('plantas.fuente',fuente)}catch(x){}const y=scrollY;ficha(abierta);scrollTo(0,y);$('ficha').querySelector(`[data-f=${fuente}]`).focus({preventScroll:true})}});
 addEventListener('hashchange',ruta);
 lista();ruta();
+$('version').textContent='Catálogo actualizado el '+VERSION;
+
+/* ===== PONERSE AL DÍA (solo dentro de la app) =====
+   La app descarga el catálogo nuevo; aquí se comprueba y se enseña sin interrumpir a quien mira una ficha. */
+if(location.hostname==='appassets.androidplatform.net'){
+  let nuevo=false;
+  const pon=()=>{if(nuevo&&!abierta&&!$('q').value)location.reload()};
+  const mira=async()=>{try{
+    const t=await (await fetch('index.html',{cache:'no-store'})).text(),v=t.match(/const VERSION='([^']+)'/);
+    if(v&&v[1]!==VERSION&&t.trim().endsWith('</html>')){nuevo=true;pon()}
+  }catch(e){}};
+  const tanda=()=>[3,8,20].forEach(x=>setTimeout(mira,x*1000));
+  tanda();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tanda()});
+  addEventListener('hashchange',pon);
+}
 }
 </script>
 </body>
